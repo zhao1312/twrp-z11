@@ -1,0 +1,25 @@
+# Ignore build artifacts
+*.o
+*.ko
+*.cmd
+*.mod
+*.mod.c
+.tmp_versions/
+*.order
+Module.symvers
+
+# Ignore large binary files (uploaded separately)
+*.img
+!recovery.img
+!prebuilt/dtbo.img
+
+# Ignore editor files
+*.swp
+*.swo
+*~
+.vscode/
+.idea/
+
+# Ignore OS files
+.DS_Store
+Thumbs.db

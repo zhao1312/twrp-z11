@@ -1,0 +1,19 @@
+# recovery.prop for XTC Z11 (monaco)
+
+# Recovery
+ro.build.display.id=twrp_monaco
+ro.build.version.sdk=30
+ro.build.version.release=11
+ro.build.product=Z11
+ro.product.name=Z11
+ro.product.device=monaco
+ro.product.brand=XTC
+ro.product.manufacturer=XTC
+ro.product.model=Z11
+
+# TWRP
+ro.twrp.theme=landscape_mdpi
+ro.twrp.build=1
+
+# ADB
+service.adb.root=1

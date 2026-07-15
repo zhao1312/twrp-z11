@@ -1,0 +1,18 @@
+# TWRP backup exclusions for XTC Z11
+# These partitions should not be backed up
+
+/exclude:
+    /dev/block/by-name/frp
+    /dev/block/by-name/ssd
+    /dev/block/by-name/config
+    /dev/block/by-name/fsc
+    /dev/block/by-name/keymaster
+    /dev/block/by-name/keyrefuge
+    /dev/block/by-name/modemst1
+    /dev/block/by-name/modemst2
+    /dev/block/by-name/multipref
+    /dev/block/by-name/persist
+    /dev/block/by-name/persistbak
+    /dev/block/by-name/secdata
+    /dev/block/by-name/splash
+    /dev/block/by-name/toolsfv

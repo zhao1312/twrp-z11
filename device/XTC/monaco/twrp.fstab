@@ -1,0 +1,46 @@
+# TWRP fstab for XTC Z11 (monaco)
+# Qualcomm SDW4100+ / Android 11 / Virtual A/B
+
+# Mount points
+/boot       ext4       /dev/block/bootdevice/by-name/boot              flags=slotselect
+/recovery   emmc       /dev/block/bootdevice/by-name/recovery          flags=slotselect
+
+# Dynamic partitions (super)
+/system     ext4       /dev/block/bootdevice/by-name/system            flags=slotselect;logical;first_stage_mount
+/system_ext ext4       /dev/block/bootdevice/by-name/system_ext        flags=slotselect;logical;first_stage_mount
+/product    ext4       /dev/block/bootdevice/by-name/product           flags=slotselect;logical;first_stage_mount
+/vendor     ext4       /dev/block/bootdevice/by-name/vendor            flags=slotselect;logical;first_stage_mount
+
+# Super partition container
+/super      emmc       /dev/block/bootdevice/by-name/super             flags=display="Super Partition"
+
+# Data
+/data       f2fs       /dev/block/bootdevice/by-name/userdata          flags=encryptable=/data;fileencryption=aes-256-xts:aes-256-cts-cbc:v1;quota;reservedsize=128M;formattable
+
+# Cache
+/cache      auto       /dev/block/bootdevice/by-name/cache             flags=display="Cache";formattable;backup=1
+
+# Metadata (for FBE decryption)
+/metadata   ext4       /dev/block/bootdevice/by-name/metadata          flags=display="Metadata";formattable
+
+# Persistence
+/persist    ext4       /dev/block/bootdevice/by-name/persist           flags=display="Persist";formattable
+
+# Misc partitions
+/dtbo       emmc       /dev/block/bootdevice/by-name/dtbo              flags=display="DTBO";backup=1
+/vbmeta     emmc       /dev/block/bootdevice/by-name/vbmeta            flags=display="VBMeta";backup=1
+/vbmeta_system emmc    /dev/block/bootdevice/by-name/vbmeta_system     flags=display="VBMeta System";backup=1
+
+# RAMdisk modules
+/ramdisk    tmpfs      ramdisk                                        flags=display="Ramdisk"
+
+# USB OTG (auto-mount)
+/usb_otg    auto       /dev/block/sda1                                flags=display="USB OTG";storage;removable;backup=0
+
+# External SD (if present)
+/external_sd auto      /dev/block/mmcblk1p1                           flags=display="Micro SD";storage;removable;backup=0
+
+# TWRP additional flags
+# Allow mounting by block device name (Qualcomm)
+TW_BLOCK_EXTERNAL  := true
+TW_INCLUDE_FBE     := true

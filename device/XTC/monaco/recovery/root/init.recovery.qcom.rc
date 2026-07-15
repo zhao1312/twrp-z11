@@ -1,0 +1,89 @@
+# init.recovery.qcom.rc - Recovery init for XTC Z11 (monaco)
+
+import /init.recovery.${ro.hardware}.rc
+
+# Mount filesystems early
+on early-init
+    # Set permissions for touch screen and display
+    chmod 0666 /sys/class/leds/lcd-backlight/brightness
+    chmod 0666 /sys/class/backlight/panel0-backlight/brightness
+
+    # Touch panel permissions
+    chmod 0666 /dev/input/event0
+    chmod 0666 /dev/input/event1
+    chmod 0666 /dev/input/event2
+    chmod 0666 /dev/input/event3
+    chmod 0666 /dev/input/event4
+
+    # Framebuffer
+    chmod 0666 /dev/fb0
+    chmod 0666 /dev/graphics/fb0
+
+    # Set up environment
+    export LD_LIBRARY_PATH /sbin:/system/lib64:/system/lib
+    export PATH /sbin:/system/bin:/system/xbin
+
+on init
+    # Create device nodes
+    mkdir /dev/input 0755
+    chmod 0755 /dev/input
+
+    # USB gadget
+    write /sys/class/android_usb/android0/enable 0
+    write /sys/class/android_usb/android0/idVendor 18D1
+    write /sys/class/android_usb/android0/idProduct D001
+    write /sys/class/android_usb/android0/functions adb
+    write /sys/class/android_usb/android0/enable 1
+
+    # Set ro.boot attributes for TWRP
+    setprop ro.boot.hardware qcom
+    setprop ro.boot.bootdevice /dev/block/bootdevice
+
+on fs
+    # Wait for bootdevice
+    wait /dev/block/bootdevice
+
+    # Mount super partition metadata
+    exec - root -- /system/bin/sh -c "lpunpack --slot=0 /dev/block/by-name/super /tmp/"
+
+    # Mount partitions for TWRP
+    wait /dev/block/by-name/system
+    mount ext4 /dev/block/by-name/system /system ro
+
+    wait /dev/block/by-name/vendor
+    mount ext4 /dev/block/by-name/vendor /vendor ro
+
+on boot
+    # Initialize touch screen
+    exec - root -- /system/bin/sh -c "echo 1 > /sys/class/input/input1/enabled 2>/dev/null || true"
+
+    # Set brightness
+    write /sys/class/leds/lcd-backlight/brightness 128
+
+    # ADB for recovery
+    start adbd
+
+    # Set USB configuration
+    setprop sys.usb.config adb
+    setprop sys.usb.state adb
+
+    # Vibration (haptics)
+    chmod 0666 /sys/class/leds/vibrator/duration
+    chmod 0666 /sys/class/leds/vibrator/activate
+
+# Services
+service adbd /sbin/adbd
+    class core
+    disabled
+    seclabel u:r:adbd:s0
+    group shell
+
+service health /sbin/healthd
+    class core
+    critical
+
+# Touch screen daemon (if needed)
+service ts-daemon /sbin/ts-daemon
+    class core
+    disabled
+    oneshot

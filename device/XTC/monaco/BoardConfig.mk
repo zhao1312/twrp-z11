@@ -1,0 +1,200 @@
+# BoardConfig.mk for XTC Z11 (monaco)
+# Qualcomm SDW4100+ / Android 11 / ARM64
+
+DEVICE_PATH := device/XTC/monaco
+
+# Architecture
+TARGET_ARCH := arm64
+TARGET_ARCH_VARIANT := armv8-a
+TARGET_CPU_ABI := arm64-v8a
+TARGET_CPU_ABI2 :=
+TARGET_CPU_VARIANT := generic
+TARGET_CPU_VARIANT_RUNTIME := cortex-a53
+
+TARGET_2ND_ARCH := arm
+TARGET_2ND_ARCH_VARIANT := armv7-a-neon
+TARGET_2ND_CPU_ABI := armeabi-v7a
+TARGET_2ND_CPU_ABI2 := armeabi
+TARGET_2ND_CPU_VARIANT := generic
+TARGET_2ND_CPU_VARIANT_RUNTIME := cortex-a53
+
+ENABLE_CPUSETS := true
+ENABLE_SCHEDBOOST := true
+
+# Bootloader
+TARGET_BOOTLOADER_BOARD_NAME := monaco
+TARGET_NO_BOOTLOADER := true
+TARGET_USES_UEFI := true
+
+# Platform
+TARGET_BOARD_PLATFORM := monaco
+TARGET_BOARD_PLATFORM_GPU := qcom-adreno610
+QCOM_BOARD_PLATFORMS += monaco
+
+# Kernel - Prebuilt
+TARGET_PREBUILT_KERNEL := $(DEVICE_PATH)/prebuilt/kernel
+TARGET_PREBUILT_DTB := $(DEVICE_PATH)/prebuilt/dtb
+BOARD_KERNEL_IMAGE_NAME := Image
+TARGET_KERNEL_ARCH := arm64
+TARGET_KERNEL_HEADER_ARCH := arm64
+TARGET_KERNEL_SOURCE := device/XTC/monaco/kernelflags
+TARGET_KERNEL_CONFIG := monaco_defconfig
+
+# Kernel flags
+BOARD_KERNEL_CMDLINE := console=ttyMSM0,115200n8 earlycon=msm_geni_serial,0x4a98000 androidboot.hardware=qcom androidboot.console=ttyMSM0 androidboot.memcg=1 lpm_levels.sleep_disabled=1 video=vfb:640x400,bpp=32,memsize=3072000 msm_rtb.filter=0x237 service_locator.enable=1 swiotlb=2048 vmalloc=200M loop.max_part=7 iptable_raw.raw_before_defrag=1 ip6table_raw.raw_before_defrag=1 cgroup.memory=nokmem,nosocket xtcsfversion=2.0.5 buildvariant=user
+BOARD_KERNEL_BASE := 0x00000000
+BOARD_KERNEL_PAGESIZE := 4096
+BOARD_KERNEL_OFFSET := 0x00008000
+BOARD_RAMDISK_OFFSET := 0x01000000
+BOARD_KERNEL_TAGS_OFFSET := 0x00000100
+BOARD_SECOND_OFFSET := 0x00000000
+
+# Boot image
+BOARD_BOOT_HEADER_VERSION := 2
+BOARD_MKBOOTIMG_ARGS := --header_version 2 --kernel_offset 0x00008000 --ramdisk_offset 0x01000000 --tags_offset 0x00000100 --pagesize 4096
+
+# DTB
+BOARD_INCLUDE_DTB_IN_BOOTIMG := true
+BOARD_PREBUILT_DTBOIMAGE := $(DEVICE_PATH)/prebuilt/dtbo.img
+BOARD_MKBOOTIMG_ARGS += --dtb_offset 0x00000000
+
+# Partitions
+BOARD_BUILD_SYSTEM_ROOT_IMAGE := true
+BOARD_USES_RECOVERY_AS_BOOT := false
+BOARD_USES_METADATA_PARTITION := true
+
+# A/B partitions
+AB_OTA_UPDATER := true
+ENABLE_VIRTUAL_AB := true
+AB_OTA_PARTITIONS += \
+    boot \
+    system \
+    vendor \
+    product \
+    system_ext \
+    vbmeta \
+    vbmeta_system
+
+# Dynamic partitions
+BOARD_SUPER_PARTITION_GROUPS := qti_dynamic_partitions
+BOARD_QTI_DYNAMIC_PARTITIONS_SIZE := 6442450944
+BOARD_QTI_DYNAMIC_PARTITIONS_PARTITION_LIST := system product vendor system_ext
+BOARD_SUPER_PARTITION_SIZE := 6442450944
+BOARD_SUPER_PARTITION_METADATA_DEVICE := /dev/block/by-name/super
+BOARD_SUPER_IMAGE_IN_BUILD_DUMP_DIR := true
+
+# File systems
+BOARD_USERDATAIMAGE_FILE_SYSTEM_TYPE := f2fs
+BOARD_SYSTEMIMAGE_FILE_SYSTEM_TYPE := ext4
+BOARD_VENDORIMAGE_FILE_SYSTEM_TYPE := ext4
+BOARD_PRODUCTIMAGE_FILE_SYSTEM_TYPE := ext4
+BOARD_SYSTEM_EXTIMAGE_FILE_SYSTEM_TYPE := ext4
+TARGET_USERIMAGES_USE_F2FS := true
+TARGET_USERIMAGES_USE_EXT4 := true
+
+# File system flags
+BOARD_SYSTEMIMAGE_JOURNAL_SIZE := 0
+BOARD_VENDORIMAGE_JOURNAL_SIZE := 0
+BOARD_PRODUCTIMAGE_JOURNAL_SIZE := 0
+BOARD_SYSTEM_EXTIMAGE_JOURNAL_SIZE := 0
+
+# Partition sizes (from analysis)
+BOARD_BOOTIMAGE_PARTITION_SIZE := 36188160
+BOARD_RECOVERYIMAGE_PARTITION_SIZE := 50331648
+BOARD_SYSTEMIMAGE_PARTITION_SIZE := 2320105062
+BOARD_VENDORIMAGE_PARTITION_SIZE := 524288000
+BOARD_PRODUCTIMAGE_PARTITION_SIZE := 99614720
+BOARD_SYSTEM_EXTIMAGE_PARTITION_SIZE := 81788928
+
+# Recovery
+TARGET_RECOVERY_FSTAB := $(DEVICE_PATH)/twrp.fstab
+TARGET_RECOVERY_PIXEL_FORMAT := "RGBX_8888"
+TARGET_RECOVERY_FORCE_PIXEL_FORMAT := "RGBX_8888"
+BOARD_HAS_NO_SELECT_BUTTON := true
+BOARD_HAS_LARGE_FILESYSTEM := true
+BOARD_HAS_NO_MISC_PARTITION := true
+BOARD_SUPPRESS_EMMC_WIPE := true
+BOARD_SUPPRESS_SECURE_ERASE := true
+
+# TWRP Configuration
+TW_THEME := landscape_mdpi
+TW_DEVICE_RESOLUTION := 640x400
+TARGET_SCREEN_WIDTH := 640
+TARGET_SCREEN_HEIGHT := 400
+
+# Touch support
+TW_INCLUDE_LIBREPAIRZIP := true
+TW_INCLUDE_NTFS_3G := true
+TW_INCLUDE_FUSE_EXFAT := true
+TW_INCLUDE_FUSE_NTFS := true
+TW_INPUT_BLACKLIST := "hbtp_vm"
+TW_DELAY_TOUCH_INIT_MS := 500
+
+# Screen settings
+TW_BRIGHTNESS_PATH := "/sys/class/leds/lcd-backlight/brightness"
+TW_MAX_BRIGHTNESS := 255
+TW_DEFAULT_BRIGHTNESS := 128
+TW_NO_SCREEN_BLANK := true
+TW_NO_SCREEN_TIMEOUT := true
+TW_SCREEN_BLANK_ON_BOOT := false
+
+# Custom resolution offset (for non-standard screens)
+TW_X_OFFSET := 0
+TW_Y_OFFSET := 0
+
+# Crypto / Decryption
+TW_INCLUDE_CRYPTO := true
+TW_INCLUDE_CRYPTO_FBE := true
+TW_INCLUDE_FBE_METADATA_DECRYPT := true
+BOARD_USES_QCOM_FBE_DECRYPTION := true
+TW_FORCE_CRYPTO_DECRYPT := true
+
+# A/B specific
+TW_HAS_NO_RECOVERY_PARTITION := false
+TW_INCLUDE_VIRTUAL_AB := true
+TW_OVERRIDE_SYSTEM_PROPS := "ro.build.fingerprint=ro.system.build.fingerprint;ro.build.version.incremental"
+
+# Qualcomm BSP
+TW_TARGET_USES_QCOM_BSP := true
+TW_NEW_ION_HEAP := true
+
+# TWRP features
+TW_EXCLUDE_DEFAULT_USB_INIT := true
+TW_EXCLUDE_TWRPAPP := true
+TW_EXCLUDE_NANO := true
+TW_USE_TOOLBOX := true
+TW_INCLUDE_REPACKTOOLS := true
+TW_INCLUDE_RESETPROP := true
+TW_INCLUDE_LIBSEPOLICY := true
+TW_NO_LEGACY_PROPS := true
+TW_BACKUP_EXCLUSIONS := $(DEVICE_PATH)/twrp_exclusions.txt
+
+# exFAT/FAT
+TW_NO_EXFAT_FUSE := true
+
+# Flashlight
+TW_FLASHLIGHT_ENABLE := false
+
+# Logging
+TWRP_EVENT_LOGGING := true
+TW_INCLUDE_LOGCRYPT := false
+
+# AVB
+BOARD_AVB_ENABLE := false
+BOARD_AVB_RECOVERY_KEY_PATH := external/avb/test/data/testkey_rsa2048.pem
+
+# SELinux
+BOARD_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy
+
+# VNDK
+BOARD_VNDK_VERSION := 30
+
+# Props
+TARGET_SYSTEM_PROP := $(DEVICE_PATH)/system.prop
+TARGET_RECOVERY_SYSTEM_PROP := $(DEVICE_PATH)/recovery.prop
+
+# Allow missing dependencies
+ALLOW_MISSING_DEPENDENCIES := true
+BUILD_BROKEN_DUP_RULES := true
+BUILD_BROKEN_USES_BUILD_COPY_HEADERS := true
+BUILD_BROKEN_VINTF_CHECK := true

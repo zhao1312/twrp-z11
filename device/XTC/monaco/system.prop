@@ -1,0 +1,31 @@
+# system.prop for XTC Z11 (monaco)
+
+# Display
+ro.sf.lcd_density=416
+ro.surface_flinger.primary_display_orientation=ORIENTATION_0
+debug.sf.disable_backpressure=1
+
+# Platform
+ro.board.platform=monaco
+ro.product.board=monaco
+ro.arch=arm64
+
+# TWRP
+ro.twrp.boot=1
+ro.twrp.version=3.7.1
+twrp.vendor.device=monaco
+twrp.vendor.product=Z11
+
+# Qualcomm
+ro.hardware=qcom
+ro.hardware.egl=adreno
+ro.hardware.vulkan=adreno
+ro.opengles.version=196610
+
+# SELinux
+ro.boot.selinux=permissive
+
+# ADB
+ro.adb.secure=0
+ro.debuggable=1
+persist.sys.usb.config=adb

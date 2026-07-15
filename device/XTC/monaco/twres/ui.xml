@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  TWRP UI theme for XTC Z11
+  Resolution: 640x400 (landscape)
+  DPI: 416
+-->
+<recovery>
+  <styles>
+    <style name="text_default">
+      <font resource="font" />
+      <color resource="primary_text" />
+    </style>
+    <style name="text_muted">
+      <font resource="font" />
+      <color resource="secondary_text" />
+    </style>
+    <style name="text_accent">
+      <font resource="font" />
+      <color resource="accent" />
+    </style>
+    <style name="header">
+      <font resource="font_l" />
+      <color resource="primary_text" />
+    </style>
+    <style name="text_button">
+      <font resource="font_m" />
+      <color resource="primary_text" />
+      <color resource="accent" selected="1" />
+    </style>
+    <style name="main_button">
+      <font resource="font_l" />
+      <color resource="primary_text" />
+      <color resource="accent" selected="1" />
+    </style>
+    <style name="console">
+      <font resource="fixed" />
+      <color resource="primary_text" />
+    </style>
+  </styles>
+
+  <resources>
+    <!-- Resolution for 640x400 landscape -->
+    <resolution name="640_400" width="640" height="400" />
+    <image name="portrait" />
+    <image name="landscape" />
+
+    <color name="primary_text">#FFFFFF</color>
+    <color name="secondary_text">#B0B0B0</color>
+    <color name="accent">#3F51B5</color>
+    <color name="primary_background">#212121</color>
+    <color name="secondary_background">#2D2D2D</color>
+    <color name="highlight">#3F51B5</color>
+    <color name="file_selector_background">#1A1A1A</color>
+    <color name="console_text">#00FF00</color>
+    <color name="console_background">#000000</color>
+
+    <font name="font" filename="Roboto-Regular.ttf" />
+    <font name="font_m" filename="Roboto-Regular.ttf" scale="80%" />
+    <font name="font_l" filename="Roboto-Regular.ttf" scale="120%" />
+    <font name="fixed" filename="DroidSansMono.ttf" />
+
+    <image name="button" filename="button.png" />
+    <image name="file" filename="file.png" />
+    <image name="folder" filename="folder.png" />
+    <image name="checkbox" filename="checkbox.png" />
+    <image name="checkbox_checked" filename="checkbox_checked.png" />
+    <image name="progress" filename="indeterminate001.png" />
+    <image name="slider" filename="slider.png" />
+    <image name="slider_used" filename="slider_used.png" />
+    <image name="slider_touch" filename="slider_touch.png" />
+    <image name="cursor" filename="cursor.png" />
+  </resources>
+
+  <pages>
+    <page name="main">
+      <template name="page" />
+      <button style="main_button">
+        <condition var1="tw_screenshots_count" op="&gt;" var2="0" />
+        <placement x="center" y="130" />
+        <text>{@install_btn=Install}</text>
+        <action function="page">install</action>
+      </button>
+      <button style="main_button">
+        <placement x="center" y="180" />
+        <text>{@wipe_btn=Wipe}</text>
+        <action function="page">wipe</action>
+      </button>
+      <button style="main_button">
+        <placement x="center" y="230" />
+        <text>{@backup_btn=Backup}</text>
+        <action function="page">backup</action>
+      </button>
+      <button style="main_button">
+        <placement x="center" y="280" />
+        <text>{@restore_btn=Restore}</text>
+        <action function="page">restore</action>
+      </button>
+      <button style="main_button">
+        <placement x="center" y="330" />
+        <text>{@mount_btn=Mount}</text>
+        <action function="page">mount</action>
+      </button>
+      <button style="main_button">
+        <placement x="center" y="380" />
+        <text>{@settings_btn=Settings}</text>
+        <action function="page">settings</action>
+      </button>
+      <button style="main_button">
+        <placement x="center" y="430" />
+        <text>{@advanced_btn=Advanced}</text>
+        <action function="page">advanced</action>
+      </button>
+      <button style="main_button">
+        <placement x="center" y="480" />
+        <text>{@reboot_btn=Reboot}</text>
+        <action function="page">reboot</action>
+      </button>
+    </page>
+  </pages>
+</recovery>

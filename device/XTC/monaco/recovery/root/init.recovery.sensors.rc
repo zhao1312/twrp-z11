@@ -1,0 +1,18 @@
+# init.recovery.sensors.rc - Sensor initialization for XTC Z11
+# Qualcomm monaco platform sensors
+
+on early-init
+    # Sensor permissions
+    chmod 0666 /dev/sensors
+    chmod 0666 /sys/class/sensors/accelerometer/enable
+    chmod 0666 /sys/class/sensors/gyroscope/enable
+    chmod 0666 /sys/class/sensors/magnetometer/enable
+
+on boot
+    # Start sensor service (for auto-rotation in TWRP)
+    start sensor-hal
+
+service sensor-hal /system/bin/sensors.qcom
+    class core
+    disabled
+    oneshot
